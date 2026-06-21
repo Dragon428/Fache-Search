@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Fache Search</title>
+    
+    <meta name="description" content="Fache Search is an ultra-light, fast, and privacy-focused web search engine. Find the information you need instantly.">
+    <meta name="keywords" content="search engine, Fache Search, web search, private search, fast search">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Fache Search">
+    <link rel="canonical" href="https://yourdomain.com/">
+    
+    
+    <meta property="og:title" content="Fache Search">
+    <meta property="og:description" content="An ultra-light and fast web search engine.">
+    <meta property="og:type" content="website">
+
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+   
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iNiIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjUwIiByeD0iMjIiIHJ5PSI0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGxpbmUgeDE9IjUiIHkxPSI1MCIgeDI9Ijk1IiB5Mj0iNTAiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iNSIvPjxsaW5lIHgxPSIxNSIgeTE9IjIyIiB4Mj0iODUiIHkyPSIyMiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGxpbmUgeDE9IjE1IiB5MT0iNzgiIHgyPSI4NSIgeTI9Ijc4IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjUiLz48cmVjdCB4PSI4IiB5PSIzNSIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjMwIiByeD0iMTUiIGZpbGw9IndoaXRlIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjYiLz48dGV4dCB4PSI1MCIgeT0iNTciIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iYmxhY2siIHRleHQtYW5jaG9yPSJtaWRkbGUiPldXVzwvdGV4dD48L3N2Zz4=">
+    
+    <style>
+        /* Embedded CSS */
+        :root {
+            --bg-color: #0b0f19;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 0%, #1e3a8a 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, #312e81 0%, transparent 40%);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 650px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInDown 0.8s ease-out;
+            text-align: center;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: var(--text-primary);
+        }
+
+        .search-box {
+            width: 100%;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .input-wrapper:focus-within .search-icon {
+            color: var(--accent);
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        #searchInput::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .suggestions-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            list-style: none;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .suggestions-dropdown.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-10px);
+        }
+
+        .suggestions-dropdown li {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .suggestions-dropdown li:hover, .suggestions-dropdown li.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .suggestion-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        .search-engines {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .engine-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .engine-radio {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .engine-radio input {
+            display: none;
+        }
+
+        .radio-custom {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .engine-radio input:checked + .radio-custom {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .engine-radio:hover .radio-custom {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 600px) {
+            .search-container { padding: 1.5rem; }
+            .logo { font-size: 2.8rem; margin-bottom: 2rem; }
+            .search-engines { gap: 0.8rem; }
+            .radio-custom { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+            #searchInput { font-size: 1rem; padding: 1rem 1.25rem 1rem 3rem; }
+            .search-icon { left: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-container"></div>
+    <main class="search-container">
+        <h1 class="logo">FACHE<span>SEARCH</span></h1>
+        
+        <form id="searchForm" class="search-box">
+            <div class="input-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search the web..." 
+                    autocomplete="off" 
+                    autofocus
+                    aria-label="Search the web"
+                >
+            </div>
+            
+            <ul id="suggestionsList" class="suggestions-dropdown hidden">
+                <!-- Dynamic suggestions -->
+            </ul>
+        </form>
+        
+        <div class="search-engines">
+            <span class="engine-label">Search with:</span>
+            <label class="engine-radio">
+                <input type="radio" name="engine" value="google" checked>
+                <span class="radio-custom">Google</span>
+            </label>
+            <label class="engine-radio">
+                <input type="radio" name="engine" value="duckduckgo">
+                <span class="radio-custom">DuckDuckGo</span>
+            </label>
+            <label class="engine-radio">
+                <input type="radio" name="engine" value="bing">
+                <span class="radio-custom">Bing</span>
+            </label>
+        </div>
+    </main>
+
+    <script>
+        // Embedded JS
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchForm = document.getElementById('searchForm');
+            const searchInput = document.getElementById('searchInput');
+            const suggestionsList = document.getElementById('suggestionsList');
+            
+            let debounceTimer;
+            let currentFocus = -1;
+
+            const searchEngines = {
+                google: 'https://www.google.com/search?q=',
+                duckduckgo: 'https://duckduckgo.com/?q=',
+                bing: 'https://www.bing.com/search?q='
+            };
+
+            const getSelectedEngine = () => {
+                const selected = document.querySelector('input[name="engine"]:checked').value;
+                return searchEngines[selected] || searchEngines.google;
+            };
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (query) {
+                    const engineUrl = getSelectedEngine();
+                    window.location.href = engineUrl + encodeURIComponent(query);
+                }
+            });
+
+            window.handleDuckDuckGoSuggestions = function(data) {
+                suggestionsList.innerHTML = '';
+                currentFocus = -1;
+                
+                if (data && data.length > 0) {
+                    data.forEach((item) => {
+                        const li = document.createElement('li');
+                        const svg = `<svg class="suggestion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
+                        li.innerHTML = `${svg} <span>${item.phrase}</span>`;
+                        
+                        li.addEventListener('click', () => {
+                            searchInput.value = item.phrase;
+                            suggestionsList.classList.add('hidden');
+                            searchForm.dispatchEvent(new Event('submit'));
+                        });
+                        
+                        suggestionsList.appendChild(li);
+                    });
+                    suggestionsList.classList.remove('hidden');
+                } else {
+                    suggestionsList.classList.add('hidden');
+                }
+            };
+
+            const fetchSuggestions = (query) => {
+                if (!query) {
+                    suggestionsList.classList.add('hidden');
+                    return;
+                }
+
+                const oldScript = document.getElementById('ddg-jsonp');
+                if (oldScript) {
+                    oldScript.remove();
+                }
+
+                const script = document.createElement('script');
+                script.id = 'ddg-jsonp';
+                script.src = `https://duckduckgo.com/ac/?q=${encodeURIComponent(query)}&callback=handleDuckDuckGoSuggestions`;
+                document.body.appendChild(script);
+            };
+
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(debounceTimer);
+                const query = e.target.value.trim();
+                
+                debounceTimer = setTimeout(() => {
+                    fetchSuggestions(query);
+                }, 150);
+            });
+
+            searchInput.addEventListener('keydown', (e) => {
+                const items = suggestionsList.getElementsByTagName('li');
+                if (items.length === 0 || suggestionsList.classList.contains('hidden')) return;
+
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    currentFocus++;
+                    addActive(items);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    currentFocus--;
+                    addActive(items);
+                } else if (e.key === 'Enter') {
+                    if (currentFocus > -1 && items[currentFocus]) {
+                        e.preventDefault();
+                        searchInput.value = items[currentFocus].innerText.trim();
+                        suggestionsList.classList.add('hidden');
+                        searchForm.dispatchEvent(new Event('submit'));
+                    }
+                } else if (e.key === 'Escape') {
+                    suggestionsList.classList.add('hidden');
+                }
+            });
+
+            const addActive = (items) => {
+                if (!items) return false;
+                removeActive(items);
+                if (currentFocus >= items.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = (items.length - 1);
+                items[currentFocus].classList.add('active');
+                items[currentFocus].scrollIntoView({ block: "nearest" });
+            };
+
+            const removeActive = (items) => {
+                for (let i = 0; i < items.length; i++) {
+                    items[i].classList.remove('active');
+                }
+            };
+
+            document.addEventListener('click', (e) => {
+                if (!searchForm.contains(e.target)) {
+                    suggestionsList.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
